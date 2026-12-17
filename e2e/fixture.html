@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Meet (fixture de teste)</title></head>
+<body style="margin:0;background:#202124;color:#eee;font:14px sans-serif">
+<p>Fixture: simula o Meet (getUserMedia + envio por WebRTC a um "participante remoto" local).</p>
+<video id="local" autoplay muted playsinline width="320"></video>
+<video id="remote" autoplay muted playsinline width="320"></video>
+<canvas id="grab" width="160" height="90" hidden></canvas>
+<script nonce="NONCE">
+  (async () => {
+    const T = (window.__test = { ready: false, error: null });
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { width: 1280, height: 720, frameRate: 30 } });
+      T.stream = stream;
+      document.getElementById('local').srcObject = stream;
+      const pc1 = new RTCPeerConnection();
+      const pc2 = new RTCPeerConnection();
+      pc1.onicecandidate = (e) => e.candidate && pc2.addIceCandidate(e.candidate);
+      pc2.onicecandidate = (e) => e.candidate && pc1.addIceCandidate(e.candidate);
+      const remote = new MediaStream();
+      pc2.ontrack = (e) => {
+        remote.addTrack(e.track);
+        document.getElementById('remote').srcObject = remote;
+      };
+      stream.getTracks().forEach((t) => pc1.addTrack(t, stream));
+      await pc1.setLocalDescription(await pc1.createOffer());
+      await pc2.setRemoteDescription(pc1.localDescription);
+      await pc2.setLocalDescription(await pc2.createAnswer());
+      await pc1.setRemoteDescription(pc2.localDescription);
+      T.pc1 = pc1;
+      T.pc2 = pc2;
+      T.remote = remote;
+      // amostra um quadro do vídeo RECEBIDO (lado remoto), reduzido
+      T.grabLocal = () => T.grab('local');
+      T.grabRemote = () => T.grab('remote');
+      T.grab = (id) => {
+        const v = document.getElementById(id);
+        const c = document.getElementById('grab');
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(v, 0, 0, c.width, c.height);
+        return Array.from(g.getImageData(0, 0, c.width, c.height).data);
+      };
+      T.inbound = async () => {
+        const out = {};
+        (await pc2.getStats()).forEach((r) => {
+          if (r.type === 'inbound-rtp') out[r.kind] = { bytes: r.bytesReceived, frames: r.framesDecoded, w: r.frameWidth, h: r.frameHeight, audioLevel: r.audioLevel };
+        });
+        return out;
+      };
+      T.ready = true;
+    } catch (e) {
+      T.error = String(e && e.message || e);
+    }
+  })();
+</script>
+</body>
+</html>

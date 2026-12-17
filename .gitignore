@@ -1,0 +1,5 @@
+node_modules/
+dist/
+models/
+e2e/out/
+e2e/fixtures/*.y4m

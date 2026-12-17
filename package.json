@@ -1,0 +1,28 @@
+{
+  "name": "goku-teleport",
+  "version": "0.2.0",
+  "description": "Extensão Chrome: teletransporte no Google Meet com gesto de dois dedos na testa",
+  "scripts": {
+    "fetch-models": "bash scripts/fetch-models.sh",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.4.0"
+  },
+  "private": true
+}

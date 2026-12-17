@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Goku Teleport</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="orb" aria-hidden="true"></div>
+    <div>
+      <h1>Goku Teleport</h1>
+      <p class="sub" id="phaseText">—</p>
+    </div>
+    <label class="switch" title="Ativar/desativar o sistema">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section id="notMeet" class="notice" hidden>
+    Abra uma reunião em <strong>meet.google.com</strong> para usar a extensão.
+    Se a aba já estava aberta antes de instalar, recarregue-a.
+  </section>
+
+  <main id="main">
+    <ul class="status" aria-label="Status">
+      <li><i data-s="meet"></i><span>Google Meet</span><b id="sMeet">—</b></li>
+      <li><i data-s="camera"></i><span>Câmera</span><b id="sCamera">—</b></li>
+      <li><i data-s="engine"></i><span>Detecção</span><b id="sEngine">—</b></li>
+      <li><i data-s="plate"></i><span>Cenário</span><b id="sPlate">—</b></li>
+    </ul>
+    <p class="reason" id="plateReason" hidden></p>
+    <p class="error" id="lastError" hidden></p>
+
+    <div class="row">
+      <button id="capture" class="secondary">📷 Capturar cenário</button>
+      <button id="clearPlate" class="ghost" title="Apagar cenário salvo">✕</button>
+    </div>
+    <div class="row">
+      <button id="disappear" class="primary">Desaparecer</button>
+      <button id="appear" class="primary alt">Reaparecer</button>
+    </div>
+
+    <div class="field">
+      <label for="intensity">Intensidade dos efeitos <output id="intensityOut"></output></label>
+      <input type="range" id="intensity" min="0" max="1" step="0.05">
+    </div>
+    <div class="field">
+      <label for="sensitivity">Sensibilidade do gesto <output id="sensitivityOut"></output></label>
+      <input type="range" id="sensitivity" min="0" max="1" step="0.05">
+    </div>
+    <div class="field inline">
+      <label for="resolution">Resolução de processamento</label>
+      <select id="resolution">
+        <option value="auto">Automática</option>
+        <option value="high">Alta (384 px)</option>
+        <option value="medium">Média (256 px)</option>
+        <option value="low">Baixa (192 px)</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="gestureEnabled"> Detectar gesto automaticamente</label>
+    <label class="check" title="Enquanto invisível, envia o cenário capturado no quadro inteiro. Elimina sombra e contorno, mas a cena fica parada."><input type="checkbox" id="fullPlateWhenInvisible"> Cenário inteiro quando invisível (sem sombra)</label>
+
+    <details>
+      <summary>Avançado</summary>
+      <div class="grid" id="advanced"></div>
+      <button id="reset" class="ghost wide">Restaurar padrões</button>
+    </details>
+
+    <footer id="perf">—</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
